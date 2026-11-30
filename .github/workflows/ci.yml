@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['*']
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - run: dotnet build SeasonsOfLights.slnx
+
+      # Routing evals skip themselves here: they need a real model (SEASONS_OLLAMA_ENDPOINT).
+      - run: dotnet test --solution SeasonsOfLights.slnx --no-build

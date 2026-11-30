@@ -1,0 +1,22 @@
+@api = http://localhost:5280
+
+### Simple: the lamplighter answers this itself
+POST {{api}}/ask
+Content-Type: application/json
+
+{ "question": "What time do you close on Christmas Eve?" }
+
+### Complex: the lamplighter lights the large model
+POST {{api}}/ask
+Content-Type: application/json
+
+{ "question": "Half of my LED strand went dark after I added a second strand to the same outlet. What should I check, and is it covered?" }
+
+### NeedsTools: the large model calls the order status tool
+POST {{api}}/ask
+Content-Type: application/json
+
+{ "question": "Where is order 1042?" }
+
+### The tool's data, without a model
+GET {{api}}/orders/1042

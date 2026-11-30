@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SeasonsOfLights.Api\SeasonsOfLights.Api.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\evals\routing-prompts.json" Link="evals\routing-prompts.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,22 @@
+[
+  { "prompt": "What time do you close on Christmas Eve?", "expected": "Simple" },
+  { "prompt": "Are you open on New Year's Day?", "expected": "Simple" },
+  { "prompt": "How long does standard shipping take?", "expected": "Simple" },
+  { "prompt": "Do you take PayPal?", "expected": "Simple" },
+  { "prompt": "What's the warranty on LED strands?", "expected": "Simple" },
+  { "prompt": "Is shipping free?", "expected": "Simple" },
+  { "prompt": "What's the last day to order for delivery before Christmas?", "expected": "Simple" },
+  { "prompt": "Can I return candles I already lit?", "expected": "Simple" },
+  { "prompt": "Half of my LED strand went dark after I plugged a second strand into it. What should I check?", "expected": "Complex" },
+  { "prompt": "I want to light a 30-foot porch railing and two small trees on a $120 budget. What should I buy?", "expected": "Complex" },
+  { "prompt": "Should I pick warm-white or cool-white LEDs for a brick house, and why?", "expected": "Complex" },
+  { "prompt": "My timer turns the lights on but never turns them off. How do I troubleshoot it?", "expected": "Complex" },
+  { "prompt": "Compare your solar path lights with the plug-in ones for a shady yard.", "expected": "Complex" },
+  { "prompt": "Help me plan a lighting layout for a two-story house with a 40-foot roofline.", "expected": "Complex" },
+  { "prompt": "How many strands can I safely connect end to end, and how do I work out the load on one outlet?", "expected": "Complex" },
+  { "prompt": "Where is order 1042?", "expected": "NeedsTools" },
+  { "prompt": "Has my order #1043 shipped yet?", "expected": "NeedsTools" },
+  { "prompt": "When will order 1044 arrive?", "expected": "NeedsTools" },
+  { "prompt": "Can you check the status of order 1042 for me?", "expected": "NeedsTools" },
+  { "prompt": "I ordered beeswax candles last week, order 1043. What's the delivery date?", "expected": "NeedsTools" }
+]
