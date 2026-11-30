@@ -7,6 +7,9 @@ public static class ModelKeys
 
     /// <summary>Connection name and DI key for the larger model the lamplighter escalates to.</summary>
     public const string Large = "large";
+
+    /// <summary>Connection name and DI key for the embedding model used by the reembed-faq job.</summary>
+    public const string Embeddings = "embeddings";
 }
 
 public sealed record AskRequest(string Question);

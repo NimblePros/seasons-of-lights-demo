@@ -37,6 +37,42 @@ else
     api.WithReference(large).WaitFor(large);
 }
 
+// A small embedding model for the reembed-faq job.
+var embeddings = ollama.AddModel("embeddings", builder.Configuration["Models:Embeddings"] ?? "all-minilm");
+api.WithReference(embeddings).WaitFor(embeddings);
+
+// Carbon forecasts. "Sample" (the default) needs no account. "WattTime" or "ElectricityMaps" runs the
+// Green Software Foundation's Carbon Aware SDK container with your account for real forecasts.
+var carbonSource = builder.Configuration["CarbonAware:DataSource"] ?? "Sample";
+api.WithEnvironment("CarbonAware__Location", builder.Configuration["CarbonAware:Location"] ?? "westus");
+
+if (carbonSource is "WattTime" or "ElectricityMaps")
+{
+    var carbonAware = builder.AddContainer("carbon-aware", "ghcr.io/green-software-foundation/carbon-aware-sdk", "v1.8.0")
+        .WithHttpEndpoint(targetPort: 8080, name: "http")
+        .WithHttpHealthCheck("/health")
+        .WithEnvironment("DataSources__EmissionsDataSource", carbonSource)
+        .WithEnvironment("DataSources__ForecastDataSource", carbonSource)
+        .WithEnvironment($"DataSources__Configurations__{carbonSource}__Type", carbonSource);
+
+    if (carbonSource == "WattTime")
+    {
+        carbonAware
+            .WithEnvironment("DataSources__Configurations__WattTime__Username", builder.AddParameter("watttime-username"))
+            .WithEnvironment("DataSources__Configurations__WattTime__Password", builder.AddParameter("watttime-password", secret: true));
+    }
+    else
+    {
+        carbonAware
+            .WithEnvironment("DataSources__Configurations__ElectricityMaps__APITokenHeader", "auth-token")
+            .WithEnvironment("DataSources__Configurations__ElectricityMaps__APIToken", builder.AddParameter("electricitymaps-token", secret: true));
+    }
+
+    api.WithReference(carbonAware.GetEndpoint("http"))
+        .WithEnvironment("CarbonAware__Source", "Sdk")
+        .WaitFor(carbonAware);
+}
+
 builder.Build().Run();
 
 static IResourceBuilder<OllamaResource> AddOllamaContainer(IDistributedApplicationBuilder builder)

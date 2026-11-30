@@ -43,11 +43,14 @@ public static class Extensions
             {
                 metrics.AddAspNetCoreInstrumentation()
                     .AddHttpClientInstrumentation()
-                    .AddRuntimeInstrumentation();
+                    .AddRuntimeInstrumentation()
+                    // GenAI metrics from Microsoft.Extensions.AI (gen_ai.client.token.usage and friends),
+                    // plus the app's own energy and emissions estimates.
+                    .AddMeter("Experimental.Microsoft.Extensions.AI", "SeasonsOfLights");
             })
             .WithTracing(tracing =>
             {
-                tracing.AddSource(builder.Environment.ApplicationName)
+                tracing.AddSource(builder.Environment.ApplicationName, "SeasonsOfLights")
                     .AddAspNetCoreInstrumentation(options =>
                         options.Filter = context =>
                             !context.Request.Path.StartsWithSegments(HealthEndpointPath)
